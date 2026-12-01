@@ -5,13 +5,8 @@
  */
 package io.debezium.connector.informix;
 
-import java.sql.SQLException;
-
-import org.junit.jupiter.api.BeforeEach;
-
 import io.debezium.config.Configuration;
 import io.debezium.connector.informix.util.TestHelper;
-import io.debezium.data.VerifyRecord;
 import io.debezium.relational.TableId;
 
 /**
@@ -20,14 +15,6 @@ import io.debezium.relational.TableId;
  * @author Lars M Johansson, Chris Cranford
  */
 public class InformixOfflineDefaultValueIT extends AbstractInformixDefaultValueIT {
-
-    @BeforeEach
-    public void before() throws SQLException {
-        super.before();
-        if (VerifyRecord.isApucurioAvailable()) {
-            skipAvroValidation(); // https://github.com/Apicurio/apicurio-registry/issues/2980
-        }
-    }
 
     @Override
     protected void performSchemaChange(Configuration config, InformixConnection connection, String alterStatement) throws Exception {
