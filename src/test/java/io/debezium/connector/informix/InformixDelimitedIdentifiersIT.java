@@ -97,6 +97,7 @@ public class InformixDelimitedIdentifiersIT extends AbstractAsyncEngineConnector
 
         // Wait for streaming to start
         waitForStreamingRunning(TestHelper.TEST_CONNECTOR, TestHelper.TEST_DATABASE);
+        waitForCaptureToBeActive(connection, "lower_case_table");
 
         connection.execute(
                 "INSERT INTO lower_case_table VALUES('TEXT')",
